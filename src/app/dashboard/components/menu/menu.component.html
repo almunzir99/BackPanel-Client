@@ -1,0 +1,92 @@
+<div [class.dark-mode]="theme == 'dark'" class="menu-container">
+  <div class="menu">
+    <div class="info-section">
+      <div class="header">
+        <div class="logo">
+          <img [src]="baseUrl + company?.logo?.path" />
+        </div>
+      </div>
+      <div class="user-info">
+        <div [class.rtl]="dir == 'rtl'" matRipple class="float-cog">
+          <i class="las la-cog"></i>
+        </div>
+        <div class="user-image-container">
+          <div class="user-image">
+            <img src="assets/images/avatar.png" alt="" />
+          </div>
+          <div
+            class="user-type"
+            [innerHTML]="'Dashboard.Manager' | translate"
+          ></div>
+        </div>
+        <div>
+          <h6 class="username">{{ "Burgan" }}</h6>
+          <div
+            [innerHTML]="'Dashboard.Dashboard-Manager' | translate"
+            class="role"
+          ></div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-items-container">
+      <ng-container *ngFor="let group of menuList">
+        <div
+          *ngIf="group.children && group.children.length > 0"
+          class="menu-group"
+        >
+          <div
+            class="menu-group-title"
+            [innerHTML]="'Dashboard.' + group.title! | translate"
+          >
+            {{ "Dashboard." + group.title! | translate }}
+          </div>
+          <div class="menu-group-items">
+            <div
+              *ngFor="let menuItem of group.children"
+              [routerLink]="menuItem.route"
+              [routerLinkActive]="!menuItem.children ? 'active' : ''"
+              class="menu-item"
+            >
+              <div
+                (click)="menuItem.open = !menuItem.open"
+                matRipple
+                class="menu-item-content parent"
+              >
+                <i [attr.class]="menuItem.icon"></i>
+                <div
+                  class="item-title"
+                  [innerHTML]="'Dashboard.' + menuItem.title! | translate"
+                ></div>
+                <i
+                  [class.rotated]="menuItem.open"
+                  *ngIf="menuItem.children"
+                  class="las la-angle-right dropdown"
+                ></i>
+              </div>
+              <div
+                [class.opened]="menuItem.open"
+                *ngIf="menuItem.children"
+                class="menu-item-children"
+              >
+                <div
+                  *ngFor="let childItem of menuItem.children"
+                  [routerLink]="childItem.route"
+                  routerLinkActive="active"
+                  class="menu-item"
+                >
+                  <div matRipple class="menu-item-content child">
+                    <i [attr.class]="childItem.icon"></i>
+                    <div
+                      class="item-title"
+                      [innerHTML]="'Dashboard.' + childItem.title! | translate"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
