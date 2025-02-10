@@ -3,7 +3,8 @@
     <div class="info-section">
       <div class="header">
         <div class="logo">
-          <img [src]="baseUrl + company?.logo?.path" />
+          {{company?.logo?.path}}
+          <img [src]="company?.logo?.path ? (baseUrl + company?.logo?.path) : theme == 'dark' ? 'assets/logo-white.png' : 'assets/logo.png'  " />
         </div>
       </div>
       <div class="user-info">
