@@ -72,5 +72,5 @@ export class AppComponent {
     var lang = localStorage.getItem(AppConstants.LanguageLocalStorageKey);
     this._translateService.use(lang ?? "en");
   }
-  title = 'Wafi-online.Client';
+  title = 'BackPanel-Client';
 }
